@@ -1,13 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Find a Book</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; padding: 24px; }
+    h1 { margin: 0 0 12px; }
+    input { padding: 8px 10px; width: 320px; max-width: 100%; }
+    .hint { font-size: 12px; color: #666; margin-top: 6px; }
+    ul { margin-top: 16px; }
+    li { margin: 6px 0; }
+    .muted { color:#777; }
+  </style>
+</head>
+<body>
+  <h1>Find a Book</h1>
+  <input id="search" type="text" placeholder="พิมพ์คำค้น เช่น react js, design patterns, blockchain..." />
+  <ul id="results"></ul>
+
+  <script>
+    const input = document.getElementById('search');
+    const list  = document.getElementById('results');
+
+    
+    let t = null;
+    input.addEventListener('input', () => {
+      clearTimeout(t);
+      t = setTimeout(() => searchBooks(input.value.trim()), 400);
+    });
+
+    async function searchBooks(q) {
+      // เคลียร์ผลลัพธ์
+      list.innerHTML = '';
+      if (!q) {
+        list.innerHTML = `<li class="muted">พิมพ์คำเพื่อค้นหาหนังสือ…</li>`;
+        return;
+      }
+
+      
+      const loading = document.createElement('li');
+      loading.textContent = 'กำลังค้นหา…';
+      list.appendChild(loading);
+
+      try {
+        const url = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        list.innerHTML = '';
+        const items = data.items || [];
+        if (items.length === 0) {
+          list.innerHTML = `<li class="muted">ไม่พบผลลัพธ์</li>`;
+          return;
+        }
+
+        
+        for (const it of items) {
+          const v = it.volumeInfo || {};
+          const title = v.title || 'ไม่มีชื่อเรื่อง';
+          const authors = Array.isArray(v.authors) ? v.authors.join(', ') : 'ไม่ระบุผู้แต่ง';
+
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${title}</strong>${authors ? ' — ' + authors : ''}`;
+          list.appendChild(li);
+        }
+      } catch (err) {
+        list.innerHTML = `<li class="muted">เกิดข้อผิดพลาดในการโหลดข้อมูล (${err.message})</li>`;
+      }
+    }
+
+   
+    input.value = 'react js';
+    searchBooks(input.value);
+  </script>
+</body>
 </html>
+
