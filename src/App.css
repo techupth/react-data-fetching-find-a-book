@@ -2,3 +2,68 @@
   font-size: x-large;
   margin-left: 20px;
 }
+
+/* Styles for the search form */
+form {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Styles for the search input */
+input[type="text"] {
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  width: 300px;
+}
+
+/* Styles for the search button */
+button[type="submit"] {
+
+  background: linear-gradient(90deg, 
+    #ff6f61, 
+    #6a82fb, 
+    #fc5c7d, 
+    #43cea2, 
+    #f7971e, 
+    #667eea
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 2s linear infinite;
+  color: #fff;
+
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow
+
+  /* padding: 10px 20px;
+  font-size: 16px;
+  background-color: #00205C;
+  color: rgb(96, 48, 48);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer; */
+}
+
+/* button[type="submit"]:hover {
+  background: linear-gradient(90deg, 
+    #ff6f61, 
+    #6a82fb, 
+    #fc5c7d, 
+    #43cea2, 
+    #f7971e, 
+    #667eea
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 2s linear infinite;
+  color: #fff;
+} */
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
